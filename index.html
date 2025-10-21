@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Atividades - Drag & Drop</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Gerenciador de Atividades</h1>
+            <button id="addTaskBtn" class="add-btn">+ Nova Atividade</button>
+        </header>
+
+        <div class="board">
+            <div class="column" id="pendente">
+                <div class="column-header">
+                    <h2>📋 Pendente</h2>
+                    <span class="task-count">0</span>
+                </div>
+                <div class="tasks-container" data-status="pendente">
+                    <!-- Atividades pendentes serão adicionadas aqui -->
+                </div>
+            </div>
+
+            <div class="column" id="executando">
+                <div class="column-header">
+                    <h2>⚡ Executando</h2>
+                    <span class="task-count">0</span>
+                </div>
+                <div class="tasks-container" data-status="executando">
+                    <!-- Atividades em execução serão adicionadas aqui -->
+                </div>
+            </div>
+
+            <div class="column" id="concluido">
+                <div class="column-header">
+                    <h2>✅ Concluído</h2>
+                    <span class="task-count">0</span>
+                </div>
+                <div class="tasks-container" data-status="concluido">
+                    <!-- Atividades concluídas serão adicionadas aqui -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para adicionar nova atividade -->
+    <div id="taskModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Nova Atividade</h3>
+            <form id="taskForm">
+                <input type="text" id="taskTitle" placeholder="Título da atividade" required>
+                <textarea id="taskDescription" placeholder="Descrição (opcional)"></textarea>
+                <select id="taskPriority">
+                    <option value="baixa">Prioridade Baixa</option>
+                    <option value="media" selected>Prioridade Média</option>
+                    <option value="alta">Prioridade Alta</option>
+                </select>
+                <input type="date" id="taskDueDate" required>
+                <button type="submit">Criar Atividade</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>Desenvolvido por <strong>Rafael Mota</strong></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
